@@ -108,6 +108,28 @@ class BookingController extends Controller
         $date = Carbon::parse($data['date']);
         $data['formattedDate'] = $date->format('D, d M, Y');
 
+        // Create booking_data structure for compatibility with the view
+        $data['booking_data'] = [
+            'date' => $data['date'],
+            'form_location' => 1, // Default for boat bookings
+            'to_location' => 2, // Default for boat bookings
+            'no_of_passenger' => $data['passengers'],
+            'no_of_infant' => $data['infants'] ?? 0
+        ];
+
+        // Create trip1 structure for compatibility with the view
+        $data['trip1'] = [
+            'ship_name' => $data['boat_datas']->name,
+            'departure_time' => '09:00:00', // Default departure time for boats
+            'arrival_time' => '17:00:00', // Default arrival time for boats
+            'fare' => $data['boat_price'],
+            'class_title' => 'Standard',
+            'psf' => 0
+        ];
+
+        // Add total_single_price for the view
+        $data['total_single_price'] = $data['multi_price'];
+
         return view('booking.bokingpage.booking-summary-boat', $data);
     }
 

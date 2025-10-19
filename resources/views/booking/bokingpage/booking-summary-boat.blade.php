@@ -26,7 +26,7 @@
         </div>
         @endif
         <div class="container">
-            <form action="{{ url('/booking_form_boat') }}" method="POST" id="boat_booking_form">
+            <form action="{{ url('/booking_form_boat') }}" method="POST" id="booking_details_id">
                 @csrf
                 <input type="hidden" name="type" value="boat">
                 <input type="hidden" name="boatScheduleId" value="{{ $boatScheduleId }}">
@@ -459,7 +459,7 @@
 </main>
 
 <!-- SIMPLE MOBILE BUTTON -->
-<div class="d-block d-md-none" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; padding: 15px; background: #008495;">
+<div class="d-block d-md-none" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000 !important; padding: 15px; background: #008495;">
     <button id="showSummaryBtn" class="btn btn-primary w-100" style="background: #008495; border: none; color: white; padding: 15px; font-size: 16px; font-weight: 600;">
         <i class="bi bi-receipt me-2"></i>Show Summary
     </button>
@@ -674,7 +674,7 @@
                 closePageView();
             }
         });
-    $('#boat_booking_form').on('submit', function(event) {
+    $('#booking_details_id').on('submit', function(event) {
     document.querySelectorAll('span.text-danger').forEach(function(span) {
         span.innerHTML = '';
     });
@@ -880,6 +880,33 @@
             
             // Submit the form
             $("#booking_details_id").submit();
+        });
+        
+        // Add mobile payment button functionality
+        $(document).on('click', '.mobile-proceed-payment', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Close mobile popup first
+            $("#mobilePopup").hide();
+            $("#showSummaryBtn").show();
+            $("body").css("overflow", "auto");
+            
+            // Small delay to ensure popup closes before form submission
+            setTimeout(function() {
+                // Trigger form submission
+                $('#booking_details_id').submit();
+            }, 300);
+        });
+        
+        // Add touch event support for mobile
+        $(document).on('touchstart', '.mobile-proceed-payment', function(e) {
+            e.preventDefault();
+        });
+        
+        $(document).on('touchend', '.mobile-proceed-payment', function(e) {
+            e.preventDefault();
+            $(this).trigger('click');
         });
   
     $(document).on('change', "#residental", function(e) {
