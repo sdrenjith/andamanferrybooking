@@ -38,15 +38,15 @@
             transition: color 0.3s ease;
             position: relative;
         }
-        .navbar-nav .nav-link:hover { color: #0097a7; }
-        .navbar-nav .nav-link.active { color: #0097a7; font-weight: 600; border-bottom: none; }
+        .navbar-nav .nav-link:hover { color: #000000; }
+        .navbar-nav .nav-link.active { color: #000000; font-weight: 600; border-bottom: none; }
         .navbar-nav .nav-link.active::after {
             content: ''; display: block; position: absolute; left: 0; right: 0; bottom: 0.18rem;
-            height: 2px; border-radius: 1px; background: #0097a7; transform: scaleX(1); transition: transform 0.22s; z-index: 2;
+            height: 2px; border-radius: 1px; background: #000000; transform: scaleX(1); transition: transform 0.22s; z-index: 2;
         }
         .navbar-brand img { max-height: 45px; width: auto; }
-        .quoteBtn { background-color: #0097a7; border: none; color: white; font-weight: 600; font-size: 12px; border-radius: 18px; padding: 0.4rem 0.8rem; transition: all 0.3s ease; }
-        .quoteBtn:hover { background-color: #007a87; color: white; transform: translateY(-1px); }
+        .quoteBtn { background-color: #000000; border: none; color: white; font-weight: 600; font-size: 12px; border-radius: 18px; padding: 0.4rem 0.8rem; transition: all 0.3s ease; }
+        .quoteBtn:hover { background-color: #1a1a1a; color: white; transform: translateY(-1px); }
         .navbar { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
         .navbar-nav .nav-item { margin-right: 0.2rem; }
         .navbar-nav { gap: 0.1rem; }
